@@ -1,0 +1,46 @@
+@charset "UTF-8";
+
+
+
+*{
+	box-sizing : border-box; /*padding과 boder-width를 width에 포함하지 않겠다.*/
+	padding :0;
+	margin: 0;
+}
+
+
+a {
+	text-decoration: none;
+	color : block;
+}
+
+a:hover {
+	text-decoration: underline;
+	color : #0000ff;
+}
+
+table, th, td {
+	border : 1px solid black;
+	border-collapse: collapse; 
+	/*table과 td에 선을주면 선과 선사이에 이중선이 생기는 것을 한줄로 합침*/
+}
+
+table { width : 100%; }
+
+th, td {padding : 10px;}
+
+main { 
+	width :80%;
+  margin : 0 auto;}
+  
+h2 {
+	margin : 20px;
+  text-align: center;
+ }
+
+
+
+
+
+
+
