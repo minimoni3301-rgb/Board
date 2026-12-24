@@ -15,9 +15,12 @@
 			 #{menu_name},
 			 #{menu_seq}
 			
-			)
-  
+			)  
   </insert>
+  
+  
+  
+  
   
   <select id="getMenuList">
   
@@ -27,12 +30,66 @@
 				    MENU_SEQ
 				FROM
 				    MENUS
-				ORDER BY MENU_SEQ ASC
-				
+				ORDER BY MENU_SEQ ASC			
   </select>
   
+  
+  
+  
+  
+  <delete id= "deleteMenu">
+    DELETE FROM MENUS
+     WHERE MENU_ID = #{ menu_id }
+   <!-- #{} 형태는 마이바티스 에서만 사용하는 형태 -->
+  </delete>
+  
+  
+  
+  
+ 
+  <select id="getMenu">
+    SELECT MENU_ID, MENU_NAME, MENU_SEQ
+		FROM MENUS
+		WHERE MENU_ID = #{ menu_id }
+  </select>
+  
+  
+  
+  
+  
+  <update id="updateMenu">
+    UPDATE MENUS
+    SET  
+           MENU_NAME = #{ menu_name },
+           MENU_SEQ  = #{ menu_seq }
+    WHERE  
+           MENU_ID   = #{ menu_id }
+  </update>
+  
+  
+  
+  <insert id="insertMenu2">
+ 
+  
+
+				INSERT INTO MENUS 
+				(
+				   MENU_ID,
+				   MENU_NAME,
+				   MENU_SEQ
+				)
+				
+				
+				VALUES 
+				(    
+				    (SELECT 'MENU' || 
+				    TRIM ( TO_CHAR(NVL(SUBSTR(MAX(MENU_ID),5,2),0)+1,'00')) FROM MENUS),
+				    #{ menu_name },
+				    (SELECT  NVL(MAX(MENU_SEQ),0) +1
+				    FROM MENUS)
+				
+				)
+  </insert>
+  
 </mapper>
-
-
-
 

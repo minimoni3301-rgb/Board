@@ -44,16 +44,19 @@ td[colspan="5"] {
         <tr>
           <td colspan="5">
              <a href="/Menus/WriteForm">새메뉴 추가</a> 
+             <a href="/Menus/WriteForm2">새메뉴 추가2</a>
           </td>
         </tr>
+        
+        <!--list.jsp가 model로 전달받은 menuList를 사용하는 방법은 아래와 같다. -->
         <!--JSP 포문은 아래와 같은 형태만 사용함  -->
         <c:forEach var="menu" items="${menuList}">
          <tr>
            <td>${menu.menu_id  }</td>
            <td>${menu.menu_name}</td>
            <td>${menu.menu_seq }</td>
-           <td><a href="/Menus/Delete?">삭제</a></td>
-           <td><a href="/Menus/UpdateForm?">수정</a></td>
+           <td><a href="/Menus/Delete?menu_id=${menu.menu_id}">삭제</a></td>
+           <td><a href="/Menus/UpdateForm?menu_id=${menu.menu_id}">수정</a></td>
         </tr>
         </c:forEach>
       
