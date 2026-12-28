@@ -56,7 +56,7 @@ public class MenuController {
 	
 	
 	@RequestMapping("/Menus/Write")
-	  // write.jsp에서 사용자가 입력한 자료를 받아서 MenuDto 모양의 새상자를 만든뒤 menuDto라는 이름으로 담ㄷ는다
+	  // write.jsp에서 사용자가 입력한 자료를 받아서 MenuDto 모양의 새상자를 만든뒤 menuDto라는 이름으로 담는다
 	  // MenuDto.java는 자료가 들어있는 곳이 아니라 상자임 진짜 자료는 write.jsp에서 날라옴
 	   public String write(MenuDto menuDto) {
 		// 넘어온 값 

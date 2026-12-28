@@ -1,0 +1,69 @@
+<%@page import="jakarta.servlet.jsp.tagext.Tag"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+    <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+    
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>메뉴 목록</title>
+<link href="/css/common.css" rel="stylesheet">
+<style>
+ td {
+  text-align: center;
+  font-size: 15px;
+ }
+ tr:first-child {
+ background-color: gray;
+ font-weight: bold;
+  td {
+   border-color:white;
+  }
+ }
+
+td[colspan="5"] {
+   text-align: right;
+}
+
+
+</style>
+</head>
+<body>
+   <main>
+      <h2>사용자 목록</h2>
+      <table>
+        <tr>
+          <td>아이디</td>
+          <td>이름</td>
+          <td>이메일</td>
+          <td>등급</td>
+          <td>가입일</td>
+          <td>삭제</td>
+          <td>수정</td>
+        </tr>
+      
+        <tr>
+          <td colspan="7">
+             <a href="/Users/WriteForm">사용자 추가</a> 
+          </td>
+        </tr>
+        
+        <!--list.jsp가 model로 전달받은 menuList를 사용하는 방법은 아래와 같다. -->
+        <!--JSP 포문은 아래와 같은 형태만 사용함  -->
+        <c:forEach var="user" items="${userList}">
+         <tr>
+           <td>${user.userid   }</td>
+           <td>${user.username }</td>
+           <td>${user.email    }</td>
+           <td>${user.userlevel}</td>
+           <td>${user.regdate}</td>
+           <td><a href="/Users/Delete?userid=${user.userid}">삭제</a></td>
+           <td><a href="/Users/UpdateForm?userid=${user.userid}">수정</a></td>
+        </tr>
+        </c:forEach>
+      
+      </table>
+   </main>
+</body>
+</html>

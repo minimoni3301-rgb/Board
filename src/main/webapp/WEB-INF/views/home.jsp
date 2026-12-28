@@ -16,6 +16,13 @@
    <a href="/Menus/List">메뉴 목록</a><br>
    <a href="/Menus/WriteForm">메뉴 추가</a><br>
    <a href="/Menus/WriteForm2">메뉴 추가2</a><br>
+   <br>
+   
+   <a href="/Users/List">사용자 목록</a><br>
+   <a href="/Users/WriteForm">사용자 추가</a>
    </main>
+   
+   
+   
 </body>
 </html>
