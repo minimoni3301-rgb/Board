@@ -117,7 +117,7 @@ background-color: white;
     	  const pwd1El = document.querySelector('#pwd1')
     	  const pwd2El = document.querySelector('#pwd2')
     	  if (pwd1El.value.trim() != pwd2El.value.trim() ) {
-    		  e.preventDefault()
+    		  e.preventDefault() //기본동작을 막는다 
     		  alert('비밀번호가 일치하지 않습니다.')
     	  }
     })

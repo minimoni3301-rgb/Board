@@ -60,8 +60,10 @@ public class Usercontroller {
 	// http://localhost:8080/Users/Delete?userid=style
 	@RequestMapping("/Delete")
 	public ModelAndView delete(UserDto userDto) {
+		//여기서 userDto는 누구를 눌렀는지 userid를 받아옴 나머지는 null
 		
 		//db에서 넘어온 userid 삭제
+		//삭제만 하고 가져올 데이터는 없음
 		userMapper.deleteUser(userDto);
 		
 		//삭제 후 목록 페이지로 이동
@@ -72,10 +74,14 @@ public class Usercontroller {
 	
 	
 	//http://localhost:8080/Users/UpdateForm?userid=
+	//********************단순 사용자 정보 수정 화면***********************
 	@RequestMapping("/UpdateForm")
 	public ModelAndView updateForm(UserDto userDto) {
-	
+	  //여기서 userDto는 누구를 눌렀는지 userid를 받아옴 나머지는 null
+		
 	  //수정할 자료를 검색  (어떤걸 수정하려고 검색했는지)
+	  //userid만 있는 데이터를 userMapper에게 건네주고
+	  // 전체데이터를 꺼내서 user 라는 이름표를 붙인다. 
 	  UserDto user  = userMapper.getUser(userDto);
 	  
 	  //검색한 자료를 model에 담아서 update.jsp로 보낸다. 
@@ -85,6 +91,21 @@ public class Usercontroller {
 	  //담은 date를 가지고 update.jsp로 이동한다. 
 	
 	  return mv;
+	  
+	  
+	  //만약에 내가 사용자 정보 수정화면에 기본 데이터를 안띄운다고 한다면,
+	  //굳이 db에 데이터를 가지고 올 필요가 없고
+	  /* @RequestMapping("/UpdateForm")
+	  public ModelAndView updateForm(UserDto userDto) {
+		  
+		  ModelAndView mv = new ModelAndView();
+		  mv.addObject("user", userDto);
+		  mv.setViewName("users/update");
+		  return mv;
+		 
+		  
+	  }*/
+	  
 	}
 	
 	

@@ -49,7 +49,7 @@ td[colspan="5"] {
           </td>
         </tr>
         
-        <!--list.jsp가 model로 전달받은 menuList를 사용하는 방법은 아래와 같다. -->
+        <!--list.jsp가 model로 전달받은 List를 사용하는 방법은 아래와 같다. -->
         <!--JSP 포문은 아래와 같은 형태만 사용함  -->
         <c:forEach var="user" items="${userList}">
          <tr>
