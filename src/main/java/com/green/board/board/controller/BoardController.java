@@ -93,9 +93,10 @@ public class BoardController {
 		//idx로 view에 보여줄 게시글 조회 
 		//db에서 가지고 와야함?..
 		BoardDto board = boardMapper.getBoard(boardDto);
+		if(board.getContent() != null) {
 		String content = board.getContent().replace("\n", "<br>");
 		board.setContent(content);
-		
+		}
 		
 		
 		String menu_id = boardDto.getMenu_id();
@@ -110,6 +111,19 @@ public class BoardController {
 	
 	
 	
+	// /Board/Delete/MENU01/10
+	@GetMapping("/Delete/{menu_id}/{idx}")
+	public ModelAndView delete(BoardDto boardDto) {
+		
+		//idx 삭제
+		boardMapper.deleteBoard(boardDto);
+		
+		String menu_id = boardDto.getMenu_id();
+		// 목록페이지로 이동
+		ModelAndView mv = new ModelAndView();
+		mv.setViewName("redirect/Board/List?menu_id=" + menu_id);
+		return mv;
+	}
 	
 	
 	
