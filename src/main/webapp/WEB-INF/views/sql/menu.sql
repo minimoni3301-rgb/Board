@@ -77,3 +77,64 @@ WHERE
     AND PASSWD = '1234'
    ;
 
+
+--------------------------------------------------------------------------------
+-- 멀티 게시판
+--------------------------------------------------------------------------------
+
+
+CREATE TABLE BOARD (
+  
+   IDX           NUMBER(8, 0)      PRIMARY KEY  --글번호 자동증가 , 기본키
+  ,MENU_ID       VARCHAR2(6)       
+      REFERENCES MENUS( MENU_ID )
+  ,TITLE         VARCHAR2(300)     NOT NULL      
+  ,CONTENT       VARCHAR2(400)
+  ,WRITER        VARCHAR2(12)
+  ,REGDATE       DATE              DEFAULT SYSDATE
+  ,HIT           NUMBER(6,0)       DEFAULT0
+  
+)
+
+
+-- 번호 자동증가 
+--1) SEQUENCE 객체를 사용한다. : ORACLE, MSSQL
+-- SEQUENCE는 번호 자동발급기 
+MYSQL,MARIADB : IDX INT AUTO_INCREMENT
+MSSQL         : IDX INT IDENTITY
+    
+    
+--2) SQL 문으로 처리 - 서브 쿼리를 이용 
+INSERT BOARD
+VALUES ((SELECT NVL(MAX(IDX),0) +1 FROM BOARD,),'제목');
+
+
+
+CREATE SEQUENCE SEQ_IDX;
+
+
+값을 가져올때 
+SELECT SEQ_IDX.NEXTVAL FROM DUAL; -- 새번호
+SELECT SEQ_IDX.CURRVAL FROM DUAL; -- 현재번호
+  
+---------------------------------------------------------------------------------
+
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

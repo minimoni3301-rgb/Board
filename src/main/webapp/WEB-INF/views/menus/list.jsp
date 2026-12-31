@@ -9,6 +9,7 @@
 <meta charset="UTF-8">
 <title>메뉴 목록</title>
 <link href="/css/common.css" rel="stylesheet">
+<link rel="icon" type="image/png" href="/images/favicon.ico">
 <style>
  td {
   text-align: center;

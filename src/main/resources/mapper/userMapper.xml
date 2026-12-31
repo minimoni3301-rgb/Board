@@ -3,7 +3,7 @@
 <mapper namespace="com.green.board.users.mapper.userMapper">  
  
  
- <insert id="insertUser">
+ <insert id="insertUser"> -- 사용자 추가하기 
  
 	 INSERT INTO TUSER (
 	    USERID,
@@ -20,7 +20,7 @@
  </insert>
  
  
- <select id ="getUserList">
+ <select id ="getUserList">  -- 저장된 리스트 확인하기 
 		 
 		 SELECT
 		    USERID,
@@ -43,7 +43,7 @@
  
  
  
- <delete id="deleteUser">
+ <delete id="deleteUser"> -- 사용자 삭제하기 
   
    DELETE 
    FROM TUSER
@@ -53,7 +53,7 @@
  </delete>
  
  
- <select id="getUser">
+ <select id="getUser">  -- 사용자 정보수정할 때 기본정보 노출하기
    SELECT
     USERID,
     PASSWD,
@@ -76,7 +76,7 @@
  
  </select>
  
- <update id="updateUser">
+ <update id="updateUser"> -- 사용자 데이터 수정하기 
     
     UPDATE TUSER
 			SET

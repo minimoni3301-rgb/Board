@@ -51,6 +51,7 @@ public class Usercontroller {
 	List<UserDto> userList = userMapper.getUserList();
 	
 	ModelAndView mv = new ModelAndView();
+	// 앞으로 ModelAndView 라는 기능을 쓸건데 매번 ModelAndView라고 부를 수 없으니 mv라고 부르겠다
 	mv.addObject("userList", userList );
 	mv.setViewName("users/list");
 	return      mv;

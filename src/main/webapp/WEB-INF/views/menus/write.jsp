@@ -6,6 +6,7 @@
 <meta charset="UTF-8">
 <title>Insert title here</title>
 <link href="/css/common.css" rel="stylesheet">
+<link rel="icon" type="image/png" href="/images/favicon.ico">
 <style>
 td:first-child {
   text-align: center;

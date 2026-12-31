@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <title>Insert title here</title>
 <link href="/css/common.css" rel="stylesheet">
-
+<link rel="icon" type="image/png" href="/images/favicon.ico">
 </head>
 <body>
    <main>
@@ -19,7 +19,20 @@
    <br>
    
    <a href="/Users/List">사용자 목록</a><br>
-   <a href="/Users/WriteForm">사용자 추가</a>
+   <a href="/Users/WriteForm">사용자 추가</a><br>
+   
+   <a href="/dupIdCheck/admin"> admin아이디 중복체크</a><br>
+   <a href="/dupIdCheck/abc"> abc아이디 중복체크</a><br>
+   
+   <a href="/dupIdCheck2/ADMIN"> ADMIN아이디 중복체크2</a><br>
+   <a href="/dupIdCheck2/abc"> abc아이디 중복체크2</a><br>
+   
+   <a href="/Board/List?menu_id=MENU01"> 게시글 목록</a><br>
+   <a href="/Board/WriteForm?menu_id=MENU01"> 게시글 추가</a><br>
+   <!-- 시작점은 우리가 정해줘야함(Menu_id=MENU01) -->
+   
+   
+   
    </main>
    
    
